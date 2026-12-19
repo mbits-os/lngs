@@ -139,7 +139,9 @@ add_subdirectory(libs)
 
 if (LNGS_APP)
   add_subdirectory(app)
-  include(prepare_pack)
+  if (CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+    include(prepare_pack)
+  endif()
 endif()
 
 if (LNGS_INSTALL)
