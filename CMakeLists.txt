@@ -87,7 +87,6 @@ endif()
 
 if (LNGS_APP)
   find_package(Python3 COMPONENTS Interpreter REQUIRED)
-  find_package(fmt REQUIRED CONFIG)
   find_package(mbits-args REQUIRED CONFIG)
   find_package(mbits-mstch REQUIRED CONFIG)
   find_package(mbits-utfconv REQUIRED CONFIG)

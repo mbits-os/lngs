@@ -66,7 +66,6 @@ endif(LNGS_LINKED_RESOURCES)
 
 target_link_libraries(lngs_app PUBLIC
 	liblngs
-	fmt::fmt
 	mbits::args
 	mbits::mstch
 	mbits::utfconv

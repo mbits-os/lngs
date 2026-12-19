@@ -73,9 +73,15 @@ with open("language-subtag-registry.txt") as f:
 		print( "// clang-format off", file=out)
 		print("""
 namespace {
+#if defined(__cpp_char8_t)
+    using u8char = char8_t;
+#else
+    using u8char = char;
+#endif
+
     struct token {
-        const char* key;
-        const char* value;
+        const u8char* key;
+        const u8char* value;
     };
 """, file=out)
 		for key in sorted(list.keys()):
@@ -84,7 +90,7 @@ namespace {
 				print("        { u8%s, u8%s }," % (json.dumps(sub), json.dumps(list[key][sub])), file=out)
 			print("    };", file=out)
 			print(file=out)
-		print("    const char* scripts[] = {", file=out)
+		print("    const u8char* scripts[] = {", file=out)
 		for script in scripts:
 			print("        u8%s," % (json.dumps(script),), file=out)
 		out.write("""    };

@@ -12,6 +12,8 @@
 #ifndef LNGS_ZERO
 #include "build.hpp"
 #include "embedded_languages.hpp"
+#include <cstdio>
+#include <format>
 #endif
 
 using namespace std::literals;
@@ -306,7 +308,7 @@ namespace lngs::app {
 				}
 				return static_cast<lng>(0);
 			}(id);
-			return fmt::format(get(ident), arg1, arg2);
+			return std::vformat(get(ident), std::make_format_args(arg1, arg2));
 		}
 
 	private:
@@ -564,7 +566,7 @@ command commands[] = {
 
 	p.short_help();
 	args::printer{stdout}.format_list(args);
-	fmt::print(R"(
+	std::fputs(std::format(R"(
 {}:
 
 1. {}:
@@ -593,14 +595,17 @@ command commands[] = {
 	           _(lng::ARGS_APP_FLOW_ROLE_DEV_COMPILE),
 	           _(lng::ARGS_APP_FLOW_ROLE_STRMGR),
 	           _(lng::ARGS_APP_FLOW_ROLE_TRANSLATOR),
-	           _(lng::ARGS_APP_FLOW_ROLE_DEV_RELEASE));
+	           _(lng::ARGS_APP_FLOW_ROLE_DEV_RELEASE))
+	               .c_str(),
+	           stdout);
 
 	std::exit(0);
 }
 
 [[noreturn]] void show_version() {
 	using ver = lngs::app::build::version;
-	fmt::print("lngs {}{}\n", ver::string, ver::stability);
+	std::fputs(std::format("lngs {}{}\n", ver::string, ver::stability).c_str(),
+	           stdout);
 	std::exit(0);
 }
 #endif
@@ -659,8 +664,9 @@ int main(int argc, XChar* argv[]) {
 #ifndef LNGS_LINKED_RESOURCES
 	base.custom([](std::string const&) {}, "share")
 	    .meta(_(lng::ARGS_APP_META_DIR))
-	    .help(fmt::format(_(lng::ARGS_APP_SHARE_REDIR),
-	                      lngs::app::build::directory_info::data_dir))
+	    .help(std::vformat(
+	        _(lng::ARGS_APP_SHARE_REDIR),
+	        std::make_format_args(lngs::app::build::directory_info::data_dir)))
 	    .opt();
 #endif
 	auto const unparsed = base.parse(args::parser::allow_subcommands);
@@ -678,5 +684,6 @@ int main(int argc, XChar* argv[]) {
 		return cmd.call(setup);
 	}
 
-	base.error(fmt::format(_(lng::ARGS_APP_UNK_COMMAND), name));
+	base.error(
+	    std::vformat(_(lng::ARGS_APP_UNK_COMMAND), std::make_format_args(name)));
 }

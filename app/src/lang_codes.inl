@@ -4,8 +4,11 @@
 #include <string>
 
 namespace {
-	const char* key_of(const token* tok) { return tok->key; }
-	const char* key_of(const char** key) { return *key; }
+	std::string_view chars(const u8char* str) {
+		return reinterpret_cast<const char*>(str);
+	}
+	std::string_view key_of(const token* tok) { return chars(tok->key); }
+	std::string_view key_of(const u8char** key) { return chars(*key); }
 
 	template <typename T, size_t len>
 	const T* search(T (&coll)[len], std::string_view key) {
@@ -35,13 +38,13 @@ namespace lngs::app {
 		if (pos == std::string_view::npos) {
 			auto tok = search(languages, ll_cc);
 			if (!tok) return {};
-			return tok->value;
+			return std::string{chars(tok->value)};
 		}
 
 		auto tok = search(languages, ll_cc.substr(0, pos));
 		if (!tok) return {};
 
-		std::string out{tok->value};
+		std::string out{chars(tok->value)};
 
 		auto len = ll_cc.find('-', pos + 1);
 		if (len != std::string_view::npos) len -= pos + 1;
@@ -59,7 +62,7 @@ namespace lngs::app {
 		auto reg = search(regions, script_region);
 		if (reg) {
 			out.append(" (");
-			out.append(reg->value);
+			out.append(chars(reg->value));
 			out.append(")");
 		} else {
 			out.append(" (Unknown - ");

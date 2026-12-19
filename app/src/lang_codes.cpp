@@ -4,9 +4,15 @@
 // clang-format off
 
 namespace {
+#if defined(__cpp_char8_t)
+    using u8char = char8_t;
+#else
+    using u8char = char;
+#endif
+
     struct token {
-        const char* key;
-        const char* value;
+        const u8char* key;
+        const u8char* value;
     };
 
     token languages[] = {
@@ -8310,7 +8316,7 @@ namespace {
         { u8"ZW", u8"Zimbabwe" },
     };
 
-    const char* scripts[] = {
+    const u8char* scripts[] = {
         u8"Adlm",
         u8"Afak",
         u8"Aghb",

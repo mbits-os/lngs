@@ -3,6 +3,7 @@
 
 #include <lngs/internals/diagnostics.hpp>
 #include <lngs/internals/gettext.hpp>
+#include <format>
 #include <string_view>
 
 namespace gtt {
@@ -28,10 +29,10 @@ namespace gtt {
 	}
 
 	inline auto unrecognized_while_expecting(lng exp, unsigned char surprise) {
-		return format(
+		return lngs::app::format(
 		    "{} ({})",
 		    format(lng::ERR_EXPECTED, exp, lng::ERR_EXPECTED_GOT_UNRECOGNIZED),
-		    fmt::format("CHAR: {:02X}", static_cast<int>(surprise)));
+		    std::format("CHAR: {:02X}", static_cast<int>(surprise)));
 	}
 
 	struct parser_ctx {

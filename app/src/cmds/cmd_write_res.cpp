@@ -2,6 +2,7 @@
 // This code is licensed under MIT license (see LICENSE for details)
 
 #include <diags/streams.hpp>
+#include <format>
 #include <lngs/internals/commands.hpp>
 #include <lngs/internals/languages.hpp>
 #include <lngs/internals/mstch_engine.hpp>
@@ -28,7 +29,7 @@ namespace lngs::app::res {
 			if ((offset % row_width) == 0) {
 				content.append("            \"");
 			}
-			content.append(fmt::format("\\x{:02x}", *chars));
+			content.append(std::format("\\x{:02x}", *chars));
 			if (((offset + 1) % row_width) == 0) {
 				content.append("\"\n");
 			}
