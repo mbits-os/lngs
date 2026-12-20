@@ -1,10 +1,20 @@
 // Copyright (c) 2020 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
+#include <algorithm>
+#include <cctype>
+#include <cstring>
+#include <diags/diagnostic.hpp>
+#include <diags/location.hpp>
+#include <format>
 #include <lngs/internals/diagnostics.hpp>
 #include <lngs/internals/gettext.hpp>
-#include <format>
+#include <lngs/internals/strings/lngs.hpp>
+#include <map>
+#include <string>
 #include <string_view>
+#include <utility>
+#include <vector>
 
 namespace gtt {
 	using namespace lngs::app;

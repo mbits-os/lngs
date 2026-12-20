@@ -1,13 +1,20 @@
 // Copyright (c) 2015 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
-#include <algorithm>
+#include <cstddef>
 #include <ctime>
-#include <iterator>
+#include <filesystem>
 
+#include <diags/streams.hpp>
 #include <lngs/internals/commands.hpp>
 #include <lngs/internals/diagnostics.hpp>
 #include <lngs/internals/mstch_engine.hpp>
+#include <mstch/mstch.hpp>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <variant>
 
 using namespace std::literals;
 

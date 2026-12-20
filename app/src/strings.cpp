@@ -4,8 +4,19 @@
 #include <assert.h>
 #include <cctype>
 
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+#include <diags/diagnostic.hpp>
+#include <diags/location.hpp>
+#include <filesystem>
 #include <lngs/internals/diagnostics.hpp>
 #include <lngs/internals/strings.hpp>
+#include <lngs/internals/strings/lngs.hpp>
+#include <memory>
+#include <string>
+#include <utility>
+#include <vector>
 
 namespace lngs::app {
 	namespace {

@@ -1,10 +1,20 @@
 // Copyright (c) 2015 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
-#include <assert.h>
-#include <cstdio>
 #include <lngs/translation.hpp>
+#include <assert.h>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <filesystem>
+#include <functional>
+#include <iterator>
+#include <lngs/lngs_base.hpp>
+#include <lngs/lngs_file.hpp>
 #include <memory>
+#include <string>
+#include <string_view>
+#include <vector>
 
 namespace lngs {
 	namespace {

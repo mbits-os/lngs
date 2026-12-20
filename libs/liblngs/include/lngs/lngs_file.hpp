@@ -4,9 +4,9 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <lngs/lngs_base.hpp>
 #include <lngs/plurals.hpp>
-#include <memory>
 #include <string_view>
 
 namespace lngs {

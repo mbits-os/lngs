@@ -3,11 +3,10 @@
 
 #pragma once
 
-#include <cstddef>
 #include <filesystem>
 #include <optional>
-#include <tuple>
-#include <vector>
+#include <string>
+#include <string_view>
 
 namespace diags {
 	struct outstream;

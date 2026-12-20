@@ -1,11 +1,18 @@
 // Copyright (c) 2015 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
+#include <cstddef>
+#include <cstdint>
 #include <diags/streams.hpp>
 #include <format>
 #include <lngs/internals/commands.hpp>
 #include <lngs/internals/languages.hpp>
 #include <lngs/internals/mstch_engine.hpp>
+#include <lngs/lngs_base.hpp>
+#include <mstch/mstch.hpp>
+#include <string>
+#include <string_view>
+#include <utility>
 
 namespace lngs::app::res {
 	class table_outstream : public diags::outstream {

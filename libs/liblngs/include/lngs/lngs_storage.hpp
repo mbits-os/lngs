@@ -4,8 +4,14 @@
 #pragma once
 
 #include <assert.h>
+#include <cstddef>
+#include <cstdint>
+#include <functional>
+#include <initializer_list>
 #include <limits>
+#include <lngs/lngs_file.hpp>
 #include <lngs/translation.hpp>
+#include <memory>
 #include <string>
 #include <string_view>
 #include <type_traits>

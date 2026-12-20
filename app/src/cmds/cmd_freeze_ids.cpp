@@ -1,12 +1,15 @@
 // Copyright (c) 2015 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
+#include <cstddef>
+#include <iterator>
 #include <lngs/internals/commands.hpp>
 #include <lngs/internals/strings.hpp>
 
 #include <lngs/internals/diagnostics.hpp>
 
 #include <algorithm>
+#include <utility>
 
 namespace lngs::app::freeze {
 	bool freeze(idl_strings& defs) {

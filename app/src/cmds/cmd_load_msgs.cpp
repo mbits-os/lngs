@@ -1,6 +1,7 @@
 // Copyright (c) 2015 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
+#include <iterator>
 #include <lngs/internals/commands.hpp>
 #include <lngs/internals/diagnostics.hpp>
 #include <lngs/internals/gettext.hpp>
@@ -8,6 +9,13 @@
 #include <lngs/internals/strings.hpp>
 
 #include <algorithm>
+#include <diags/location.hpp>
+#include <lngs/internals/strings/lngs.hpp>
+#include <lngs/lngs_base.hpp>
+#include <map>
+#include <string>
+#include <string_view>
+#include <utility>
 
 namespace lngs::app {
 	std::string language_name(std::string_view ll_cc);

@@ -3,6 +3,11 @@
 
 #include "expr_parser.hpp"
 #include <cctype>
+#include <iterator>
+#include <lngs/plurals.hpp>
+#include <memory>
+#include <string>
+#include <vector>
 #include "node.hpp"
 
 namespace lngs::plurals::parser {

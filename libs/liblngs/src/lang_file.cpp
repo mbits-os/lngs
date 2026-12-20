@@ -1,9 +1,12 @@
 // Copyright (c) 2015 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
-#include <cstring>
+#include <cstdint>
 #include <limits>
+#include <lngs/lngs_base.hpp>
 #include <lngs/lngs_file.hpp>
+#include <lngs/plurals.hpp>
+#include <string_view>
 
 namespace lngs {
 	const string_key* lang_file::section::get(identifier id) const noexcept {

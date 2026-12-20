@@ -3,10 +3,12 @@
 
 #pragma once
 
+#include <ctime>
 #include <filesystem>
 #include <lngs/internals/strings.hpp>
 #include <mstch/mstch.hpp>
 #include <optional>
+#include <string>
 #include <tuple>
 
 namespace diags {

@@ -1,19 +1,35 @@
 // Copyright (c) 2015 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
+#include <lngs/internals/strings/lngs.hpp>
+#include <args/actions.hpp>
 #include <args/parser.hpp>
-#include <diags/translator.hpp>
+#include <args/printer.hpp>
+#include <args/translator.hpp>
+#include <cstddef>
+#include <cstdlib>
+#include <diags/location.hpp>
+#include <diags/printer.hpp>
+#include <diags/streams.hpp>
+#include <filesystem>
 #include <lngs/internals/commands.hpp>
 #include <lngs/internals/diagnostics.hpp>
 #include <lngs/internals/languages.hpp>
 #include <lngs/internals/mstch_engine.hpp>
 #include <lngs/internals/strings.hpp>
+#include <lngs/lngs_file.hpp>
+#include <lngs/lngs_storage.hpp>
 #include <lngs/translation.hpp>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <type_traits>
+#include <utility>
 #ifndef LNGS_ZERO
-#include "build.hpp"
-#include "embedded_languages.hpp"
 #include <cstdio>
 #include <format>
+#include "build.hpp"
+#include "embedded_languages.hpp"
 #endif
 
 using namespace std::literals;

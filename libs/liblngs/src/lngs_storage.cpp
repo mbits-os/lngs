@@ -2,6 +2,13 @@
 // This code is licensed under MIT license (see LICENSE for details)
 
 #include <lngs/lngs_storage.hpp>
+#include <algorithm>
+#include <cctype>
+#include <cstring>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
 
 #ifdef WIN32
 #define WIN32_LOCALES
@@ -14,7 +21,6 @@
 #endif  // WIN32_LOCALES
 
 #ifdef GNU_LOCALES
-#include <memory.h>
 #include <clocale>
 #include <cstdlib>
 #endif  // GNU_LOCALES

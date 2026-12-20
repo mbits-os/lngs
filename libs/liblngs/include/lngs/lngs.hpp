@@ -3,7 +3,15 @@
 
 #pragma once
 
+#include <cstdint>
+#include <initializer_list>
+#include <lngs/lngs_base.hpp>
+#include <lngs/lngs_file.hpp>
 #include <lngs/lngs_storage.hpp>
+#include <lngs/translation.hpp>
+#include <string>
+#include <string_view>
+#include <type_traits>
 
 namespace lngs {
 	template <unsigned Serial, typename Storage>

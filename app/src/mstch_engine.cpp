@@ -1,10 +1,23 @@
 // Copyright (c) 2015 midnightBITS
 // This code is licensed under MIT license (see LICENSE for details)
 
-#include <sys/stat.h>
-#include <diags/streams.hpp>
-#include <lngs/internals/languages.hpp>
 #include <lngs/internals/mstch_engine.hpp>
+#include <sys/stat.h>
+#include <algorithm>
+#include <cctype>
+#include <ctime>
+#include <diags/streams.hpp>
+#include <filesystem>
+#include <iterator>
+#include <lngs/internals/languages.hpp>
+#include <mstch/mstch.hpp>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <system_error>
+#include <tuple>
+#include <utility>
+#include <vector>
 #include "build.hpp"
 #ifdef LNGS_LINKED_RESOURCES
 #include "templates.hpp"

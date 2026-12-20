@@ -4,10 +4,23 @@
 #include <assert.h>
 #include <cctype>
 
+#include <cstddef>
+#include <cstdint>
+#include <diags/location.hpp>
+#include <diags/streams.hpp>
+#include <functional>
+#include <iterator>
 #include <lngs/internals/diagnostics.hpp>
 #include <lngs/internals/languages.hpp>
 #include <lngs/internals/strings.hpp>
+#include <lngs/internals/strings/lngs.hpp>
+#include <lngs/lngs_base.hpp>
+#include <map>
+#include <string>
+#include <string_view>
 #include <utf/utf.hpp>
+#include <utility>
+#include <vector>
 
 namespace lngs::app {
 	namespace {
